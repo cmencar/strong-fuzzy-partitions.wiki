@@ -27,16 +27,3 @@ Il Constant Slope è un algoritmo che consente di generare una SFP trapezoidale 
 * ![](http://mathurl.com/ya249zza.png)
 
 La generazione avviene tramite il seguente algoritmo:
-
-* Calcolare la differenza fra i tagli  assumendo che t0 e tn1
-Calcolare la più piccola differenza minD
-Calcolare lo slope positivo slope
-Calcolare lo slope negativo negslope
-Utilizzare gli slope per costruire i fuzzy set
-La costruzione dei fuzzy set avviene secondo le seguenti regole:
-
-rule1
-rule2
-rule3
-rule4
-Come già anticipato, l'algoritmo descritto si occupa di generare una e una sola SFP in base ai vincoli definiti. In base a ciò è possibile pensare ad un problema di ottimizzazione che, a partire dalla SFP a constant slope, si occupi di determinare nuove SFP per la discretizzazione, che continuino a rispettare i vincoli iniziali. La sezione precedente illustra l'algoritmo utilizzato per l'ottimizzazione.
