@@ -99,3 +99,28 @@ Aspetto globale:
 * se _presentx[] < pbestx[g]_ allora _vx[] = vx[] + rand() * g-increment_
 * se _presenty[] > pbesty[g]_ allora _vy[] = vy[] - rand() * g-increment_
 * se _presenty[] < pbesty[g]_ allora _vy[] = vy[] + rand() * g-increment_
+
+### Formalizzazione del problema in un contesto multidimensionale
+Estendendo il problema ad un contesto multidimensionale, occorre sostituire ogni vettore con una matrice D x N, dove D sono le dimensioni dello spazio di ricerca ed N è il numero degli agenti. Non occorre più quindi tenere traccia ad esempio dei vettori _vx[]_ e _vy[]_, ma esclusivamente della matrice delle velocità _v[][]_ (lo stesso vale per i vettori _pbestx[]_, _pbesty[]_, _presentx[]_, _presenty[]_.
+
+Nel paragrafo precedente si è visto come è possibile aggiornare i valori relativi ad una dimensione tenendo conto dell'aspetto locale piuttosto che dell'aspetto globale. L'obiettivo è quello di aggiornare la matrice delle velocità tenendo conto sia dell'aspetto locale sia di quello globale.
+
+La matrice è aggiornata sommando le due componenti, come segue:
+
+_v[][] = v[][] +_
+
+_p-increment * rand() * (pbest[][] - present[][]) +_
+
+_g-increment * rand() * (pbest[][g]) - present[][]_
+
+È possibile notare che le disequazioni enunciate alla fine del paragrafo precedente sono state sostituite con una sottrazione più generale, che cattura tutti i casi catturati dalle disequazioni precedenti producendone lo stesso effetto. Alcuni esperimenti presenti in letteratura hanno affermato che i risultati migliori si ottengono settando _p-increment_ e _g-increment_ allo stesso valore. Il valore che porta ai risultati migliori si è visto essere 2. La formula finale per l'aggiornamento della matrice risulta quindi essere la seguente:
+
+_v[][] = v[][] +_
+
+_2 * rand() * (pbest[][] - present[][]) +_
+
+_2 * rand() * (pbest[][g]) - present[][]_
+
+Come in tutti gli algoritmi evolutivi, la procedura iterativa di aggiornamento della matrice continua finchè un criterio di stop non è raggiunto. I criteri di stop che dopo ogni iterazioni vengono valutati sono i seguenti:
+* numero massimo di iterazioni raggiunto (stabilito dall'utente)
+* il valore della funzione f all'epoca corrente differisce dal valore di f all'epoca precedente sotto una certa soglia
